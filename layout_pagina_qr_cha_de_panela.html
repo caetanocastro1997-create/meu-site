@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compra de Viagens — Chá de Panela</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FBFBFC; --card:#FFFFFF; --accent:#1E90FF; --muted:#6B7280; --success:#39A275; --shadow: 0 6px 18px rgba(23,23,23,0.08);
+      --radius:14px;
+    }
+    *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{margin:0;background:linear-gradient(180deg,#FBFDFF 0%, #FFFFFF 100%);color:#0F172A}
+    .container{max-width:980px;margin:36px auto;padding:20px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 6px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6EC1FF);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:var(--shadow)}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:8px}
+    .card{background:var(--card);padding:26px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    h1{margin:0 0 8px;font-size:28px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .actions{display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid #E6E9EE;color:var(--muted)}
+
+    /* QR box */
+    .qr-box{text-align:center;padding:18px}
+    .qr{width:260px;height:260px;border-radius:12px;display:inline-block;overflow:hidden;background:#fff;border:1px solid #EEE;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+    .qr img{width:100%;height:100%;object-fit:contain;display:block}
+    .small{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* Steps */
+    .steps{display:flex;gap:12px;margin-top:18px}
+    .step{flex:1;background:linear-gradient(180deg,#fff,#fbfbff);padding:14px;border-radius:12px;border:1px solid #F0F3FA}
+    .step h4{margin:0 0 8px;font-size:15px}
+    .step p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Top3 & chart area */
+    .side{display:flex;flex-direction:column;gap:12px}
+    .top3{display:flex;flex-direction:column;gap:8px}
+    .top-item{display:flex;align-items:center;gap:12px}
+    .avatar{width:44px;height:44px;border-radius:10px;background:#F3F6FC;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    .rank{font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* Footer */
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;}
+      .qr{width:200px;height:200px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">CV</div>
+        <div>
+          <div style="font-weight:700">Compra de Viagens</div>
+          <div style="font-size:13px;color:var(--muted)">Chá de Panela — Registro e placar ao vivo</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#como">Como Funciona</a>
+        <a href="#qr">QR Code</a>
+        <a href="#placar">Placar</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <!-- Left: description + actions -->
+        <div class="card">
+          <h1>Participe da brincadeira: cada viagem R$15</h1>
+          <p class="lead">Escaneie o QR code, realize o Pix e confirme seu apelido e quantidade. O placar atualiza automaticamente.</p>
+
+          <div class="actions">
+            <!-- Replace the hrefs below with the real links -->
+            <button class="btn btn-primary" onclick="window.open(document.getElementById('pix-link').value,'_blank')">Fazer o Pix (R$15)</button>
+            <button class="btn btn-ghost" onclick="window.open(document.getElementById('form-link').value,'_blank')">Confirmar apelido e viagens</button>
+          </div>
+
+          <div class="steps" style="margin-top:18px">
+            <div class="step">
+              <h4>1. Pague o Pix</h4>
+              <p>Ao clicar em "Fazer o Pix" o seu app abrirá com o valor já preenchido.</p>
+            </div>
+            <div class="step">
+              <h4>2. Registre</h4>
+              <p>Após pagar, clique em "Confirmar apelido e viagens" e preencha o formulário.</p>
+            </div>
+            <div class="step">
+              <h4>3. Competir</h4>
+              <p>Seu apelido aparecerá no placar ao vivo. Boa sorte!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: QR and Top3 -->
+        <aside class="side">
+          <div class="card qr-box" id="qr">
+            <div style="font-weight:700;margin-bottom:10px">Pague pelo Pix</div>
+            <div class="qr">
+              <!-- REPLACE src below with your public QR image URL -->
+              <img id="qr-img" src="REPLACE_WITH_QR_IMAGE_URL" alt="QR Code do Pix" />
+            </div>
+            <div class="small">Aponte a câmera do celular para o QR Code. Valor: R$15 por viagem.</div>
+          </div>
+
+          <div class="card top3">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong>Top 3</strong>
+              <a href="#placar" style="font-size:13px;color:var(--muted);text-decoration:none">Ver todos</a>
+            </div>
+            <!-- These items are placeholders; replace with dynamic embed or iframe to your sheet -->
+            <div class="top-item"><div class="avatar">1</div><div><div class="rank">Anônimo 3</div><div class="muted">12 viagens</div></div></div>
+            <div class="top-item"><div class="avatar">2</div><div><div class="rank">Semente01</div><div class="muted">8 viagens</div></div></div>
+            <div class="top-item"><div class="avatar">3</div><div><div class="rank">Turista A</div><div class="muted">4 viagens</div></div></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Placard / Chart area -->
+      <section id="placar" style="margin-top:20px">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div><strong>Placar ao vivo</strong><div class="muted" style="margin-top:4px;font-size:13px">Atualiza automaticamente a cada registro</div></div>
+            <div>
+              <!-- Optionally embed the sheet or a chart iframe here -->
+              <button class="btn btn-ghost" onclick="window.open(document.getElementById('sheet-link').value,'_blank')">Abrir planilha</button>
+            </div>
+          </div>
+
+          <!-- Replace the iframe src with the publish-to-web link of your chart or sheet -->
+          <div style="width:100%;height:340px;border-radius:12px;overflow:hidden;border:1px solid #F0F3FA">
+            <iframe id="chart-frame" src="REPLACE_WITH_PUBLISHED_SHEET_OR_CHART_IFRAME" style="width:100%;height:100%;border:0"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Como funciona -->
+      <section id="como" style="margin-top:20px">
+        <div class="card">
+          <h3>Como funciona</h3>
+          <ol style="color:var(--muted)">
+            <li>Escaneie o QR Code e faça o Pix no valor de R$15 por viagem.</li>
+            <li>Depois de pagar, clique em "Confirmar apelido e viagens" e preencha o formulário.</li>
+            <li>Seu apelido e quantidade aparecerão automaticamente no placar.</li>
+          </ol>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="muted">Feito com ❤️ para o chá de panela • 2025</div>
+    </footer>
+
+    <!-- Hidden inputs to be replaced with real URLs via simple editing -->
+    <input type="hidden" id="pix-link" value="REPLACE_WITH_PIX_LINK_OR_URL">
+    <input type="hidden" id="form-link" value="REPLACE_WITH_GOOGLE_FORM_URL">
+    <input type="hidden" id="sheet-link" value="REPLACE_WITH_SHEETS_URL">
+
+  </div>
+
+  <script>
+    // Small helper: if the page is edited inside Google Sites, open-button will still work once values are replaced
+    // Optionally you could programmatically replace the QR image with a drag-and-drop or file input — omitted for simplicity
+  </script>
+</body>
+</html>
